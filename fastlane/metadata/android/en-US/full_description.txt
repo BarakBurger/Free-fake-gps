@@ -1,0 +1,25 @@
+Search a place, pick the right result, and set it as your phone's location.
+
+HOW IT WORKS
+
+This uses Android's own mock location providers. You turn on Developer options once, open Select mock location app, and choose this app. After that, searching for a place and pressing one button is the whole flow.
+
+Place search goes through your device's own geocoder, the same one the rest of your phone uses, so it understands whatever languages your device does. There is no search server of ours, and your query never reaches us.
+
+Coordinates are there as an offline fallback, folded away under Enter coordinates instead, for when the geocoder cannot help.
+
+WHAT IT WILL NOT DO
+
+No root. No security bypass. No hidden mode. No detection avoidance.
+
+Some apps use other location sources, or reject mock locations outright. Nothing here guarantees any particular app will accept the point you set.
+
+WHAT IT ASKS FOR
+
+No location permission. The app never reads your real position. It needs a foreground service and a notification so the point keeps being published while it runs, and that uses battery.
+
+No account, no ads, no analytics.
+
+OPEN SOURCE
+
+MIT licensed. The source is on GitHub.

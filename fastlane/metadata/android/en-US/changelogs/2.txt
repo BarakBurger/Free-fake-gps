@@ -1,0 +1,3 @@
+A proper app icon, so it looks right on your home screen, including themed icons on Android 13 and up.
+
+The notification now uses a clean icon instead of a shape that Android flattened into a blob.
