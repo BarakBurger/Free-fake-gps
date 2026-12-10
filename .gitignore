@@ -13,3 +13,8 @@ keystore.properties
 signing.properties
 .env
 .env.*
+
+# Build output and signing material. A keystore or its password must
+# never reach the repository.
+*.apks
+*.pass
