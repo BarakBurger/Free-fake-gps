@@ -5,7 +5,7 @@
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
- <application android:label="GPS Point" android:theme="@style/AppTheme" android:icon="@drawable/ic_pin" android:allowBackup="false" android:supportsRtl="true">
+ <application android:label="Free Fake GPS" android:theme="@style/AppTheme" android:icon="@drawable/ic_pin" android:allowBackup="false" android:supportsRtl="true">
   <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
   <service android:name=".MockService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started official Android mock location simulation at a chosen fixed point, with persistent stop notification."/></service>
  </application>

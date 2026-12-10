@@ -1,4 +1,4 @@
-# GPS Point
+# Free Fake GPS
 
 A free Android app that puts your phone at a place you choose. Search a place, pick the right
 result, set it. Nothing else.
@@ -10,13 +10,13 @@ Made and given away by [CMeIn](https://cmein.com).
 
 | Find a place | While it runs | Dark mode |
 | :---: | :---: | :---: |
-| <img src="docs/screen-search.png" width="240" alt="GPS Point with one search result for Dizengoff Square"> | <img src="docs/screen-active.png" width="240" alt="GPS Point showing mock location active, with a stop button"> | <img src="docs/screen-dark.png" width="240" alt="The same active state in dark mode"> |
+| <img src="docs/screen-search.png" width="240" alt="Free Fake GPS with one search result for Dizengoff Square"> | <img src="docs/screen-active.png" width="240" alt="Free Fake GPS showing mock location active, with a stop button"> | <img src="docs/screen-dark.png" width="240" alt="The same active state in dark mode"> |
 
 ## Use
 
 1. Install the APK. Android may ask you to allow installation from your browser or files app.
 2. In Android Settings, turn on Developer options, usually by tapping Build number seven times.
-3. In Developer options, open **Select mock location app** and choose GPS Point.
+3. In Developer options, open **Select mock location app** and choose Free Fake GPS.
 4. Turn Android Location on.
 5. Type an address, a city or a place name, then **Search places**. Hebrew and other languages
    are fine; the phone's own geocoder does the lookup.
@@ -47,12 +47,12 @@ decimal separator.
 - The selected destination is stored locally. Nothing starts on launch or on reboot.
 - A foreground notification and a partial wake lock keep updates running while it is on, and
   that uses battery. Android and manufacturer restrictions can still stop the app; reopen it
-  and start again. On reopen, orphaned test providers are cleared if GPS Point is still the
+  and start again. On reopen, orphaned test providers are cleared if Free Fake GPS is still the
   selected mock provider.
 - Notification permission is asked for on Android 13+. If you decline, Android may show the
   service under Active apps rather than in the drawer. The in-app Stop button still works.
 - If another app holds a stale point after you stop, give it time to refresh, or deselect
-  GPS Point in Developer options. This app does not clear other apps' caches.
+  Free Fake GPS in Developer options. This app does not clear other apps' caches.
 
 ## The screen
 
@@ -84,7 +84,7 @@ particular other app accepts the point.
 
 ## A free app by CMeIn
 
-GPS Point costs nothing and asks for nothing. [CMeIn](https://cmein.com) is the thing we
+This app costs nothing and asks for nothing. [CMeIn](https://cmein.com) is the thing we
 actually work on: realistic photos of you, in places you have not been, built from a handful
 of ordinary phone photos. Not studio headshots, and not a smoothed version of your face.
 

@@ -18,7 +18,7 @@ public class MockService extends Service {
  private long lastWakeRenewal;
  private final Runnable pulse=new Runnable() { public void run() {
   try { if(SystemClock.elapsedRealtime()-lastWakeRenewal>300000){wakeLock.acquire(600000);lastWakeRenewal=SystemClock.elapsedRealtime();} publish(); handler.postDelayed(this,1000); }
-  catch (RuntimeException e) { fail("Mock location stopped. Select GPS Point in Developer options, then try again."); }
+  catch (RuntimeException e) { fail("Mock location stopped. Select Free Fake GPS in Developer options, then try again."); }
  }};
  public static android.content.SharedPreferences prefs(Context c) { return c.getSharedPreferences("gpspoint",MODE_PRIVATE); }
  public void onCreate() { super.onCreate(); manager=(LocationManager)getSystemService(LOCATION_SERVICE); }
@@ -41,7 +41,7 @@ public class MockService extends Service {
    prefs(this).edit().putString("error","").putString("activeLabel",point.label).putString("activeCoords",point.coordinates()).apply();
    handler.removeCallbacks(pulse); handler.postDelayed(pulse,1000);
    nm.notify(11,notification());
-  } catch(SecurityException e) { fail("Select GPS Point as the mock location app in Android Developer options."); }
+  } catch(SecurityException e) { fail("Select Free Fake GPS as the mock location app in Android Developer options."); }
     catch(RuntimeException e) { fail(e instanceof IllegalStateException ? e.getMessage() : "Could not start mock location on this phone. Check Android settings."); }
   return START_NOT_STICKY;
  }
@@ -54,7 +54,7 @@ public class MockService extends Service {
  private Notification notification() {
   PendingIntent open=PendingIntent.getActivity(this,0,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
   PendingIntent stop=PendingIntent.getService(this,1,new Intent(this,MockService.class).setAction(STOP),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
-  return new Notification.Builder(this,"mock").setSmallIcon(com.barak.gpspoint.R.drawable.ic_pin).setContentTitle("GPS Point • Mock location active").setContentText(point.label+" • "+point.coordinates()).setContentIntent(open).setOngoing(true).addAction(new Notification.Action.Builder(null,"Stop",stop).build()).build();
+  return new Notification.Builder(this,"mock").setSmallIcon(com.barak.gpspoint.R.drawable.ic_pin).setContentTitle("Free Fake GPS • Mock location active").setContentText(point.label+" • "+point.coordinates()).setContentIntent(open).setOngoing(true).addAction(new Notification.Action.Builder(null,"Stop",stop).build()).build();
  }
  private void fail(String error) { prefs(this).edit().putString("error",error).apply(); stopSelf(); }
  public void onDestroy() {

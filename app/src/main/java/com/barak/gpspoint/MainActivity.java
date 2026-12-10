@@ -124,7 +124,7 @@ public class MainActivity extends Activity {
     private void addHeader() {
         LinearLayout brand = d.row();
         brand.addView(d.icon(R.drawable.ic_pin, d.primary, 20));
-        TextView name = d.overline("GPS Point");
+        TextView name = d.overline("Free Fake GPS");
         name.setTextColor(d.primary);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -305,7 +305,7 @@ public class MainActivity extends Activity {
         LinearLayout card = d.card();
         card.addView(d.overline("One-time Android setup"));
         card.addView(d.body("Turn on Developer options, open Select mock location app and "
-                + "choose GPS Point. Keep Android Location switched on."), d.fill(Design.SM));
+                + "choose Free Fake GPS. Keep Android Location switched on."), d.fill(Design.SM));
         card.addView(d.outlineButton("Open Developer options",
                 () -> openSettings(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)),
                 d.fill(Design.LG));
@@ -327,8 +327,7 @@ public class MainActivity extends Activity {
                 + "detection bypass. Place searches are handled by your phone's geocoding "
                 + "provider. No ads, no analytics."), d.fill(Design.MD));
 
-        TextView version = d.caption("GPS Point 1.0.0  ·  Android 8+  ·  "
-                + "A free app by CMeIn");
+        TextView version = d.caption("Free Fake GPS 1.0.0  ·  Android 8+  ·  by CMeIn");
         version.setTextColor(d.faint);
         version.setGravity(Gravity.CENTER);
         root.addView(version, d.fill(Design.XL));
