@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy, Free Fake GPS</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; color: #0f172a;
+         background: #f5f7fa; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; }
+  .sub { color: #53657a; margin-top: 0; }
+  code { background: #e8eef6; padding: .1rem .35rem; border-radius: .25rem; font-size: .9em; }
+  a { color: #1e3a5f; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .4rem 0; }
+  footer { margin-top: 3rem; color: #53657a; font-size: .9rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0b1118; color: #e9eef4; }
+    .sub, footer { color: #a3b3c2; }
+    code { background: #1b2735; }
+    a { color: #8fb4e3; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="sub">Free Fake GPS (<code>com.barak.gpspoint</code>). Last updated 10 December 2026.</p>
+
+<h2>The short version</h2>
+<p>This app collects nothing about you, sends nothing to us, and has no account, no analytics,
+no advertising and no server of its own. We never see what you search for or where you set
+your location.</p>
+
+<h2>What the app stores, and where</h2>
+<p>One thing: the destination you last selected, as a latitude, a longitude and the label the
+geocoder returned for it. It is kept in the app's own private storage on your device so the
+app can show it again next time you open it. It never leaves the device, and uninstalling the
+app deletes it.</p>
+
+<h2>Place searches</h2>
+<p>When you search for a place, the app hands your text to Android's own
+<a href="https://developer.android.com/reference/android/location/Geocoder">Geocoder</a>, the
+same service the rest of your phone uses. Whether that lookup happens on the device or over
+the network, and who operates it, is decided by your device and its vendor, not by this app.
+We do not run a search service, we do not receive your query, and we keep no log of it.</p>
+
+<h2>Permissions, and why each one is there</h2>
+<ul>
+  <li><code>ACCESS_MOCK_LOCATION</code>, so Android allows the app to supply a mock position.
+      It only works after you choose the app yourself under Developer options.</li>
+  <li><code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_SPECIAL_USE</code>, to keep
+      publishing the point you chose while it is running, with a notification you can see.</li>
+  <li><code>POST_NOTIFICATIONS</code>, for that notification. You may decline it; the in-app
+      Stop button still works.</li>
+  <li><code>WAKE_LOCK</code>, so the point keeps being published while the screen is off.</li>
+  <li><code>INTERNET</code>, because the device's geocoder may need it to resolve a place name.
+      The app opens no connection of its own to any server we control.</li>
+</ul>
+<p>The app asks for no location permission at all. It does not read your real position.</p>
+
+<h2>Children</h2>
+<p>The app is not directed at children and collects no personal data from anyone, of any age.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version appears on this page with a new date.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:support@cmein.com">support@cmein.com</a></p>
+
+<footer>
+Free Fake GPS is given away by <a href="https://cmein.com">CMeIn</a>. The source is on
+<a href="https://github.com/BarakBurger/Free-fake-gps">GitHub</a>, so every claim above can be
+checked against the code.
+</footer>
+
+</body>
+</html>

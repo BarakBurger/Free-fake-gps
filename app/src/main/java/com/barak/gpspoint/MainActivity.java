@@ -19,6 +19,7 @@ import android.provider.Settings;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsetsController;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -97,12 +98,7 @@ public class MainActivity extends Activity {
         scroll.addView(root);
         setContentView(scroll);
 
-        getWindow().setStatusBarColor(d.background);
-        getWindow().setNavigationBarColor(d.background);
-        if (!d.dark && Build.VERSION.SDK_INT >= 26) {
-            getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-        }
+        dressSystemBars();
         // Keep every control clear of the notch and the gesture bar.
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             root.setPadding(
@@ -119,6 +115,31 @@ public class MainActivity extends Activity {
         addDestinationStep();
         addSetupStep();
         addSmallPrint();
+    }
+
+    /**
+     * From Android 16, an app targeting API 36 is always drawn edge to edge and
+     * the status and navigation bar colours are ignored, so the page background
+     * shows through. All that is left to set is whether the bar icons are drawn
+     * dark, which they must be over our light theme.
+     */
+    private void dressSystemBars() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController bars = getWindow().getInsetsController();
+            if (bars != null) {
+                int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                bars.setSystemBarsAppearance(d.dark ? 0 : lightBars, lightBars);
+            }
+            return;
+        }
+        getWindow().setStatusBarColor(d.background);
+        getWindow().setNavigationBarColor(d.background);
+        if (!d.dark) {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                            | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        }
     }
 
     private void addHeader() {
